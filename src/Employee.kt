@@ -1,4 +1,7 @@
-class Employee {
+class Employee(private val fullName: String):ReportGenerator {
+    override fun generateReport(): String{
+        return "Информация о сотруднике:\nФИО: $fullName\nДолжность: $position\nСтаж: $yearsOfExperience"
+    }
     var salary: Int = 12000
         get() = field
         private set(value){
@@ -11,10 +14,13 @@ class Employee {
         salary = value
         println(salary)
     }
-    private val fullName: String = "Unknown"
-        get() = field
+    fun getFullName(): String {
+        return fullName
+    }
+
     private var  position: String = "Unknown"
         get() = field
+        set(value) { field = value }
     private var  yearsOfExperience: Int = 0
         get() = field
         set(value) {
@@ -24,4 +30,5 @@ class Employee {
         yearsOfExperience = value
         println(yearsOfExperience)
     }
+
 }
