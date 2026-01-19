@@ -1,2 +1,3 @@
-enum class Priority {
+enum class Priority{
+    low, medium, high
 }
