@@ -13,3 +13,6 @@ fun main(){
     println(task1.equals(copyex1))
     val task3 = Task("ex3", "itsex1", Priority.low, false )
 }
+abstract class Department(){
+
+}
