@@ -12,7 +12,22 @@ fun main(){
     println(task1.hashCode())
     println(task1.equals(copyex1))
     val task3 = Task("ex3", "itsex1", Priority.low, false )
-}
-abstract class Department(){
+    class DevelopmentDepartment(departmentName: String) : Department(departmentName){
+        override fun printDepartmentGoal(){
+            println("Писать чистый код")
+        }
+    }
+    class TestingDepartment(departmentName: String) : Department(departmentName){
+        override fun printDepartmentGoal(){
+            println("Находить все баги")
+        }
+    }
+    val develop = DevelopmentDepartment("Разработка")
+    develop.printDepartmentGoal()
+    val test = TestingDepartment("Тестировщики")
+    test.printDepartmentGoal()
 
+}
+abstract class Department(val departmentName: String){
+    abstract fun printDepartmentGoal()
 }
