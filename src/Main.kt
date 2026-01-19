@@ -1,12 +1,16 @@
 fun main(){
-    val employee1 = Employee("Vika")
-    val employee2 = Employee("Sasha")
-
+    val task1 = Task("ex1", "itsex1", Priority.low, true )
+    val employee1 = Employee("Vika", task1)
+    val task3 = Task("ex3", "itsex1", Priority.low, false )
+    val employee2 = Employee("Sasha", task3)
+    val task2 = Task("ex1", "itsex6", Priority.low, true )
+    employee1.assignTask(task2)
+    employee1.assignTask(task3)
     employee1.updateSalary(-21000)
     employee1.updateyearsOfExperience(51)
 
-    val task1 = Task("ex1", "itsex1", Priority.low, true )
-    val task2 = Task("ex1", "itsex1", Priority.low, true )
+
+
     val task21 = Task("ex1", "itsex1", Priority.low, true )
     val copyex1 = task1.copy(priority = Priority.medium)
     println(task1)
@@ -14,7 +18,7 @@ fun main(){
     println(task1.toString())
     println(task1.hashCode())
     println(task1.equals(copyex1))
-    val task3 = Task("ex3", "itsex1", Priority.low, false )
+
     class DevelopmentDepartment(departmentName: String) : Department(departmentName), ReportGenerator{
         override fun printDepartmentGoal(){
             println("Писать чистый код")

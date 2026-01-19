@@ -1,6 +1,15 @@
-class Employee(private val fullName: String):ReportGenerator {
+class Employee(private val fullName: String, var currentTask: Task?):ReportGenerator {
     override fun generateReport(): String{
         return "Информация о сотруднике:\nФИО: $fullName\nДолжность: $position\nСтаж: $yearsOfExperience"
+    }
+    fun assignTask(newTask: Task){
+        if (currentTask != null && currentTask!!.isCompleted == false) {
+            println("Сотрудник уже занят задачей ${currentTask!!.title}")
+        } else {
+            currentTask = newTask
+            currentTask!!.isCompleted = false
+            println("Задача '${newTask.title}' назначена сотруднику $fullName")
+        }
     }
     var salary: Int = 12000
         get() = field
